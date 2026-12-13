@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <title>.jer — ทดลองบีบอัดภาพ lossless ในเบราว์เซอร์</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <h1>.jer</h1>
+      <p>ลองอัปโหลดรูป PNG แล้วดูว่า .jer เล็กลงเท่าไร<br>
+        ทุกอย่างทำงานในเบราว์เซอร์ ไม่มีการส่งไฟล์ไปเซิร์ฟเวอร์</p>
+    </header>
+
+    <section class="card">
+      <div id="drop" class="drop" role="button" tabindex="0" aria-label="เลือกไฟล์ PNG">
+        <div class="drop-icon" aria-hidden="true">＋</div>
+        <p class="drop-title">ลากรูป PNG มาวางตรงนี้</p>
+        <p class="drop-sub">หรือแตะเพื่อเลือกไฟล์</p>
+        <button id="pick-png" type="button" class="btn primary big">เลือกไฟล์ PNG</button>
+        <button id="pick-jer" type="button" class="btn ghost">เปิดไฟล์ .jer</button>
+        <input id="png-input" type="file" accept="image/png,.png" hidden>
+        <input id="jer-input" type="file" accept=".jer,application/octet-stream" hidden>
+      </div>
+
+      <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+      <p id="busy" class="busy" hidden>กำลังทำงาน… <span id="progress"></span></p>
+    </section>
+
+    <section id="result" class="card result">
+      <div class="summary" id="summary">—</div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="label">PNG เดิม</div>
+          <div class="value" id="stat-png">—</div>
+          <div class="hint" id="stat-png-kb"></div>
+        </div>
+        <div class="stat">
+          <div class="label">.jer</div>
+          <div class="value" id="stat-jer">—</div>
+          <div class="hint" id="stat-jer-kb"></div>
+        </div>
+        <div class="stat">
+          <div class="label">เล็กลง</div>
+          <div class="value" id="stat-saving">—</div>
+          <div class="hint">เทียบกับ PNG</div>
+        </div>
+        <div class="stat">
+          <div class="label">Pipeline</div>
+          <div class="value small" id="stat-pipeline">—</div>
+          <div class="hint">วิธีแปลงภาพที่เล็กที่สุด</div>
+        </div>
+        <div class="stat">
+          <div class="label">ขนาดภาพ</div>
+          <div class="value small" id="stat-size">—</div>
+          <div class="hint">กว้าง × สูง (พิกเซล)</div>
+        </div>
+        <div class="stat">
+          <div class="label">โหมด</div>
+          <div class="value small" id="stat-mode">—</div>
+          <div class="hint">ไม่ลดคุณภาพ</div>
+        </div>
+      </div>
+
+      <p id="verify" class="verify" role="status" aria-live="polite"></p>
+
+      <div id="actions" class="actions" hidden>
+        <a id="jer-link" class="btn primary big" download>ดาวน์โหลด .jer</a>
+        <button id="decode-button" type="button" class="btn secondary big">
+          ถอดรหัสกลับเป็น PNG
+        </button>
+      </div>
+
+      <p class="note">
+        ตัวเลขบนหน้านี้วัดในเบราว์เซอร์ด้วย deflate (zlib) จึงอาจใหญ่กว่า
+        ตัวเลขทางการใน README ที่วัดด้วย LZMA. ไฟล์ .jer จากหน้านี้เปิดได้
+        ทั้งบนเว็บและด้วย <code>python jer.py decode</code>
+      </p>
+    </section>
+
+    <section id="decoded-card" class="card" hidden>
+      <h2>PNG ที่ถอดกลับมา</h2>
+      <p id="decoded-info" class="decoded-info"></p>
+      <a id="png-link" class="btn primary big" download>ดาวน์โหลด PNG</a>
+      <p class="note">ไฟล์ PNG นี้สร้างใหม่ในเบราว์เซอร์จากข้อมูลใน .jer</p>
+    </section>
+
+    <footer class="foot">
+      <p>JER2 lossless · ทำงานในเครื่องคุณ 100%</p>
+    </footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
