@@ -1,0 +1,93 @@
+{
+  "rows": [
+    {
+      "name": "gradient",
+      "width": 320,
+      "height": 240,
+      "png": 2475,
+      "zip_pixels": 207950,
+      "zip_png": 1577,
+      "jer_v1": 972,
+      "jer_v2": 537,
+      "v2_saving_pct": 78.3,
+      "v2_vs_v1_pct": 44.8,
+      "v2_vs_zip_pct": 99.7,
+      "v2_pipeline": "planar channels",
+      "v2_filter": "paeth",
+      "v2_mode": "rgb"
+    },
+    {
+      "name": "photo",
+      "width": 320,
+      "height": 240,
+      "png": 99906,
+      "zip_pixels": 192933,
+      "zip_png": 100057,
+      "jer_v1": 85746,
+      "jer_v2": 85746,
+      "v2_saving_pct": 14.2,
+      "v2_vs_v1_pct": 0.0,
+      "v2_vs_zip_pct": 55.6,
+      "v2_pipeline": "interleaved predictors",
+      "v2_filter": "average",
+      "v2_mode": "rgb"
+    },
+    {
+      "name": "shapes",
+      "width": 400,
+      "height": 300,
+      "png": 1555,
+      "zip_pixels": 1765,
+      "zip_png": 1426,
+      "jer_v1": 785,
+      "jer_v2": 662,
+      "v2_saving_pct": 57.4,
+      "v2_vs_v1_pct": 15.7,
+      "v2_vs_zip_pct": 62.5,
+      "v2_pipeline": "exact palette (symbol indices)",
+      "v2_filter": "paeth",
+      "v2_mode": "palette"
+    },
+    {
+      "name": "noise",
+      "width": 200,
+      "height": 200,
+      "png": 120283,
+      "zip_pixels": 120158,
+      "zip_png": 120439,
+      "jer_v1": 120040,
+      "jer_v2": 120040,
+      "v2_saving_pct": 0.2,
+      "v2_vs_v1_pct": 0.0,
+      "v2_vs_zip_pct": 0.1,
+      "v2_pipeline": "interleaved predictors",
+      "v2_filter": "none",
+      "v2_mode": "rgb"
+    },
+    {
+      "name": "alpha",
+      "width": 200,
+      "height": 150,
+      "png": 5037,
+      "zip_pixels": 81077,
+      "zip_png": 5158,
+      "jer_v1": 3795,
+      "jer_v2": 2007,
+      "v2_saving_pct": 60.2,
+      "v2_vs_v1_pct": 47.1,
+      "v2_vs_zip_pct": 97.5,
+      "v2_pipeline": "planar channels",
+      "v2_filter": "sub",
+      "v2_mode": "rgba"
+    }
+  ],
+  "totals": {
+    "png": 229256,
+    "zip_pixels": 603883,
+    "jer_v1": 211338,
+    "jer_v2": 208992,
+    "v2_saving_pct": 8.8,
+    "v2_vs_v1_pct": 1.1,
+    "v2_vs_zip_pct": 65.4
+  }
+}
